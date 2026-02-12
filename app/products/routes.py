@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 from uuid import UUID
 
 from app.shared.deps import get_db
-from app.products.schemas import ProductCreate, ProductUpdate, ProductOut,StoreProductOut
+from app.products.schemas import ProductCreate, ProductUpdate, ProductOut,StoreProductOut,PaginatedProducts
 from app.products.crud import (
     create_product,
     list_products,
@@ -21,7 +21,7 @@ def create(payload: ProductCreate, db: Session = Depends(get_db)):
     return create_product(db, payload)
 
 
-@router.get("", response_model=list[ProductOut])
+@router.get("", response_model=PaginatedProducts)
 def list_all(db: Session = Depends(get_db)):
     return list_products(db)
 

@@ -46,3 +46,10 @@ class StoreProductOut(BaseModel):
 
     class Config:
         from_attributes = True
+
+class PaginatedProducts(BaseModel):
+    items: list[ProductListItem]
+    total: int
+    page: int
+    page_size: int
+    total_pages: int
